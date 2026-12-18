@@ -2,7 +2,7 @@
 
 Continue implementing [knowledge-devtools-history](https://github.com/garysassano/knowledge-devtools-history) in `~/git/knowledge-devtools-history`. The repository is configured and pushed. The first full research pass is complete; [plan.md](plan.md#status) records its status and [remaining gaps](plan.md#remaining-gaps).
 
-Read [AGENTS.md](AGENTS.md), [plan.md](plan.md), the [root index](README.md) and all existing topic files before editing. Reuse the research in those files. Work through all three categories and replace unfinished prompts with researched content.
+Read [AGENTS.md](AGENTS.md), [plan.md](plan.md), the [root index](README.md) and all existing topic files before editing. Reuse the research in those files. Work through all four categories and replace unfinished prompts with researched content.
 
 ## Objective
 

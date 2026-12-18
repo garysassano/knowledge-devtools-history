@@ -2,17 +2,18 @@
 
 ## Goal
 
-Write three histories that let a reader answer **when did a tool ship, what changed in the way people worked, and why did the next approach emerge?** Start with Jenkins and GoCD for CI/CD, Eclipse Che for the cloud workspace story, and host configuration for IaC. Cover earlier roots where they explain the transition.
+Write four histories that let a reader answer **when did a tool ship, what changed in the way people worked, and why did the next approach emerge?** Start with Jenkins and GoCD for CI/CD, Eclipse Che for the cloud workspace story, host configuration for IaC, and XACML for Policy as Code. Cover earlier roots where they explain the transition.
 
 ## Status
 
-The first full research pass finished in December 2026. All three categories have a sourced selection table and history, and Development Environments as Code has its [platform adoption matrix](topics/deac/adoption.md).
+The first full research pass finished in December 2026. All four categories have a sourced selection table and history, and Development Environments as Code has its [platform adoption matrix](topics/deac/adoption.md).
 
-| Category | Selection table                   | History                           | Done                                                                                                                                                                          |
-| -------- | --------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| IaC      | [18 tools](topics/iac/README.md)  | [History](topics/iac/history.md)  | Host configuration to infrastructure libraries; HashiCorp, BSL and OpenTofu; IBM; CDKTF sunset and CDK Terrain; Puppet to OpenVox; serverless and control planes              |
-| CI/CD    | [14 tools](topics/cicd/README.md) | [History](topics/cicd/history.md) | CruiseControl, Hudson and Jenkins; Cruise and GoCD; pipeline as code; reusable components including the GitLab CI/CD Catalog; Dagger; Earthly and runners as a separate layer |
-| DEaC     | [21 tools](topics/deac/README.md) | [History](topics/deac/history.md) | Machines, workspaces and packages; Codenvy, Che, Red Hat and IBM; Devfile v1 to v2; Codespaces and the open specification; Gitpod to Ona and OpenAI; Nix to mise-pkg          |
+| Category | Selection table                   | History                           | Done                                                                                                                                                                                                                   |
+| -------- | --------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| IaC      | [18 tools](topics/iac/README.md)  | [History](topics/iac/history.md)  | Host configuration to infrastructure libraries; HashiCorp, BSL and OpenTofu; IBM; CDKTF sunset and CDK Terrain; Puppet to OpenVox; serverless and control planes                                                       |
+| CI/CD    | [14 tools](topics/cicd/README.md) | [History](topics/cicd/history.md) | CruiseControl, Hudson and Jenkins; Cruise and GoCD; pipeline as code; reusable components including the GitLab CI/CD Catalog; Dagger; Earthly and runners as a separate layer                                          |
+| DEaC     | [21 tools](topics/deac/README.md) | [History](topics/deac/history.md) | Machines, workspaces and packages; Codenvy, Che, Red Hat and IBM; Devfile v1 to v2; Codespaces and the open specification; Gitpod to Ona and OpenAI; Nix to mise-pkg                                                   |
+| PaC      | [14 tools](topics/pac/README.md)  | [History](topics/pac/history.md)  | XACML; Sentinel and Cloud Custodian; Open Policy Agent, Rego and the move of its creators to Apple; Gatekeeper, Kyverno and ValidatingAdmissionPolicy; configuration scanners; Cedar, Verified Permissions and Dogwood |
 
 ## Sources
 
@@ -58,6 +59,7 @@ Close a gap by adding an official, dated source to the topic page.
 - **IaC:** Google Cloud Deployment Manager launch and retirement; Infrastructure from Code products and agent-driven tools (no official, dated milestones verified yet); the exact Azure Resource Manager launch date in 2014; Puppet releases before “Beta Two” (2005-11-23).
 - **CI/CD:** official first-release dates for CruiseControl, Travis CI and CircleCI (only years are verified); Hudson’s first release (official sources give 2004 only); Spinnaker, Concourse, Drone, Buildkite, Bitbucket Pipelines and AWS CodePipeline.
 - **DEaC:** Codenvy’s founding and product launch; the CodeReady Workspaces 2.0 date; first-support dates for odo, IBM Wazi Developer and Firebase Studio’s `dev.nix`; Docker Compose’s first release before 0.3.0; DevPod’s maintenance status, as Loft Labs has not announced an end; Daytona and Microsoft Dev Box; when mise adopts mise-pkg.
+- **Policy as Code:** AWS Config rules, Azure Policy and Google Cloud organization policies; relationship-based authorization (Zanzibar, OpenFGA, SpiceDB); Styra’s founding date and OPA’s first public announcement; whether Dogwood’s temporal policies can be analyzed like Cedar’s (reported by press, not stated in AWS documentation); Kyverno and Gatekeeper mutation milestones.
 - **Access:** HashiCorp’s blog rate-limits automated reads (use the Wayback Machine), and CodeSandbox’s blog refuses them; their dates were confirmed through archived or syndicated official copies.
 
 ## Background essays
