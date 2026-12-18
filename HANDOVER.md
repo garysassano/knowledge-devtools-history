@@ -1,6 +1,6 @@
 # Agent handover
 
-Continue implementing [knowledge-devtools-history](https://github.com/garysassano/knowledge-devtools-history) in `~/git/knowledge-devtools-history`. The repository is configured and pushed. The topic pages are drafts with starter research, primary sources and questions to resolve.
+Continue implementing [knowledge-devtools-history](https://github.com/garysassano/knowledge-devtools-history) in `~/git/knowledge-devtools-history`. The repository is configured and pushed. The first full research pass is complete; [plan.md](plan.md#status) records its status and [remaining gaps](plan.md#remaining-gaps).
 
 Read [AGENTS.md](AGENTS.md), [plan.md](plan.md), the [root index](README.md) and all existing topic files before editing. Reuse the research in those files. Work through all three categories and replace unfinished prompts with researched content.
 
@@ -46,16 +46,11 @@ Research Bamboo, TeamCity, Travis CI, CircleCI, GitLab CI, Jenkins Pipeline, Git
 
 ## Original inspiration
 
-Read and build on these articles. Compare their interpretations with primary evidence. Identify any sections you could only access in preview.
-
-- [History and future of Infrastructure as Code](https://www.endoflineblog.com/history-and-future-of-infrastructure-as-code)
-- [10 years of cloud infrastructure as code](https://www.nordhero.com/posts/10-years-iac/)
-- [From IaC to DEaC](https://medium.com/cloudnativepub/from-iac-to-deac-development-environments-as-code-dfbcc7b065fb)
-- [Stop re-writing pipelines! Why GitHub Actions drive the future of CI/CD](https://medium.com/@jonashackt/stop-re-writing-pipelines-why-github-actions-drive-the-future-of-ci-cd-65b464b32b02)
+Four essays inspired the project: Adam Ruka’s history of infrastructure as code, Nordhero’s ten years of cloud infrastructure as code, Saeed Zarinfam’s “From IaC to DEaC” and Jonas Hecht’s case for GitHub Actions. Use them to discover tools only. Topic pages cite official sources, never personal essays; the [plan](plan.md#background-essays) records what checking them against primary evidence found.
 
 ## Research and delivery
 
-- Conduct extensive online research. Prefer original announcements, GitHub releases, changelogs, historical documentation and founder accounts. Cite factual claims directly.
+- Conduct extensive online research. Cite official sources only: original announcements, GitHub releases, changelogs, historical documentation and official press releases. Do not link personal blog posts.
 - Verify dates carefully. Distinguish project creation, previews, first public releases, general availability and renaming. Preserve uncertainty when evidence is incomplete.
 - Treat generations as editorial interpretations. Allow overlapping generations and parallel lineages. Require evidence for influence and market leadership claims.
 - Preserve discontinued products and add historically significant tools missing from the initial lists. Verify current availability before recommending tools.

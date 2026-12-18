@@ -4,13 +4,19 @@
 
 Write three histories that let a reader answer **when did a tool ship, what changed in the way people worked, and why did the next approach emerge?** Start with Jenkins and GoCD for CI/CD, Eclipse Che for the cloud workspace story, and host configuration for IaC. Cover earlier roots where they explain the transition.
 
-The public repository already exists. The IaC examples are drafts pending review. Implement the remaining work in this checkout. No new repository or publishing service is needed.
+## Status
 
-## Deliverables
+The first full research pass finished in December 2026. All three categories have a sourced selection table and history, and Development Environments as Code has its [platform adoption matrix](topics/deac/adoption.md).
 
-1. The root index, topic tables, histories and AGENTS.md are scaffolded. Expand the existing drafts in place.
-2. Complete the [DEaC platform matrix](topics/deac/adoption.md) alongside the [company and standards history](topics/deac/history.md). Trace Devfile v1 to v2 and Gitpod Classic through Flex and Ona. Verify each adoption milestone independently of company events.
-3. Resolve the research gaps below and replace prompts with sourced prose. Mark finished work here.
+| Category | Selection table                   | History                           | Done                                                                                                                                                                          |
+| -------- | --------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| IaC      | [18 tools](topics/iac/README.md)  | [History](topics/iac/history.md)  | Host configuration to infrastructure libraries; HashiCorp, BSL and OpenTofu; IBM; CDKTF sunset and CDK Terrain; Puppet to OpenVox; serverless and control planes              |
+| CI/CD    | [14 tools](topics/cicd/README.md) | [History](topics/cicd/history.md) | CruiseControl, Hudson and Jenkins; Cruise and GoCD; pipeline as code; reusable components including the GitLab CI/CD Catalog; Dagger; Earthly and runners as a separate layer |
+| DEaC     | [21 tools](topics/deac/README.md) | [History](topics/deac/history.md) | Machines, workspaces and packages; Codenvy, Che, Red Hat and IBM; Devfile v1 to v2; Codespaces and the open specification; Gitpod to Ona and OpenAI; Nix to mise-pkg          |
+
+## Sources
+
+Topic pages cite official sources only: vendor and project announcements, release records, changelogs, documentation, press releases and a project’s own mailing lists or forums. Archived copies of official pages are acceptable when the original is gone. Do not link personal blog posts or essays. If no official source exists, leave the claim out or list it under remaining gaps.
 
 ## Tool selection · topics/{category}/README.md
 
@@ -28,62 +34,37 @@ Organize the narrative around turning points. Follow one practical task through 
 
 For example, trace HashiCorp's decision to end CDKTF maintenance and the community's continuation as CDK Terrain. The selection table needs just two rows, both G3. The story explains why a change of steward mattered even though the programming model survived.
 
-Keep secondary dates, diagrams, worked examples and competing interpretations here. For a company spanning multiple categories, give its full backstory one home and link to it from the other histories. The research tables below mix event types as working notes. Sort their evidence into the two pages during implementation.
-
+Keep secondary dates, diagrams, worked examples and competing interpretations here. For a company spanning multiple categories, give its full backstory one home and link to it from the other histories.
 Generations are editorial interpretations, can overlap and need no universal numbering. A tool can span generations. Avoid implying that later tools displaced earlier tools or that one inspired another based on dates alone.
 
 ## Research method
 
-Prefer original release notes, tagged changelogs, project announcements, historical documentation and papers. Next use maintainer retrospectives. Use the four supplied essays to discover tools and compare interpretations. Attribute their taxonomies. The accessible DEaC preview exposed the outline only.
+Prefer original release notes, tagged changelogs, project announcements, historical documentation and papers. Next use maintainer retrospectives published by the project or company. Use background essays only to discover tools, never as citations.
 
 Record dates as YYYY-MM-DD when supported, otherwise use the known month or year. Distinguish project start, first public build, preview, stable release, general availability, rename, open sourcing, fork and end of maintenance. Never substitute GitHub repository creation, commit time or a retrospective publication date for a release date. If evidence conflicts, retain both claims with event labels and explain the uncertainty.
 
-For GitHub projects inspect the release notes, then the changelog at the tag. Check older hosting locations for migrated projects. Cite stable version URLs. Record only material changes after the initial release. The milestones below are research already gathered, with gaps called out explicitly.
-
-## CI/CD
-
-Start with **Jenkins and GoCD** as two answers to different questions. Did this commit build? Can we follow this exact artifact through testing and promotion? Explain the CruiseControl background briefly.
-
-| Date                      | Evidence and event                                                                                                                                                                                                                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2004                      | [Hudson origins](https://community.jenkins.io/t/lets-thank-kohsuke-the-creator-of-jenkins/168)                                                                                                                                                                                                   |
-| 2007 and 2010             | [Thoughtworks developed Cruise, then renamed it Go](https://www.gocd.org/2023/02/13/gocd-project-status/). GoCD came later. Verify the first commercial release separately.                                                                                                                      |
-| 2011-01-29                | [Hudson community vote to adopt Jenkins](https://www.jenkins.io/blog/2011/01/29/jenkins/)                                                                                                                                                                                                        |
-| 2011-02-02                | [Jenkins 1.396, first release under that name](https://www.jenkins.io/blog/2012/02/02/happy-birthday-jenkins/)                                                                                                                                                                                   |
-| 2014-04-24                | [Go source available](https://www.gocd.org/2014/04/24/source-code-for-go-now-available/) following the [February announcement](https://www.gocd.org/2014/02/25/go-moving-to-open-source/)                                                                                                        |
-| 2016-04-26                | [Jenkins 2.0 announcement](https://www.jenkins.io/blog/2016/04/26/jenkins-20-is-here/). Check earlier Workflow plugin releases before dating pipeline support.                                                                                                                                   |
-| 2019-08-08 and 2019-11-13 | GitHub Actions [built-in CI/CD beta](https://github.blog/changelog/2019-08-08-updates-to-github-actions-limited-public-beta/) and [general availability](https://github.blog/changelog/2019-11-13-github-actions-is-generally-available/). Find the original 2018 automation preview separately. |
-| 2022-03-30                | [Dagger public launch](https://dagger.io/blog/public-launch-announcement/). Date language SDKs separately.                                                                                                                                                                                       |
-
-Test [Jonas Hecht’s three waves](https://medium.com/@jonashackt/stop-re-writing-pipelines-why-github-actions-drive-the-future-of-ci-cd-65b464b32b02) against actual releases. Follow server jobs and delivery pipelines into repository-defined pipelines (Travis CI, GitLab CI, Jenkinsfile), reusable components (CircleCI Orbs, GitHub Actions, GitLab components), then portable execution (Dagger, Earthly). Check each project's launch posts and archived docs. Look for reuse before Actions. Compare building once, testing and promoting the same artifact. Separate hosted runners from how pipelines are authored.
-
-## Development Environments as Code
-
-Lead with Eclipse Che for portable workspaces, then explain the older VM and package roots. Use [Saeed Zarinfam’s DEaC article](https://medium.com/cloudnativepub/from-iac-to-deac-development-environments-as-code-dfbcc7b065fb) to compare Dev Containers, Devfile, Nix and Terraform. They operate at different layers.
-
-| Date                      | Evidence and event                                                                                                                                                                                                                                                                   |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2004                      | [Nix paper at LISA](https://www.usenix.org/legacy/publications/library/proceedings/lisa04/tech/full_papers/dolstra/dolstra_html/index.html). Find earliest public distribution in Nix archives.                                                                                      |
-| 2010 and 2012-03-06       | [Vagrant development starts](https://www.hashicorp.com/en/blog/announcing-hashicorp) and [1.0.0 ships](https://github.com/hashicorp/vagrant/blob/v1.0.0/CHANGELOG.md). Check pre-1.0 tags.                                                                                           |
-| 2016-03-03 and 2016-03-08 | [Eclipse Che 4.0 project release record](https://projects.eclipse.org/projects/ecd.che/releases/4.0.0) and [public announcement](https://www.eclipse.org/org/press-release/20160307_che.php). Reconcile release candidates with the final artifact.                                  |
-| 2019-05-02                | [VS Code Remote Development preview](https://code.visualstudio.com/blogs/2019/05/02/remote-development). Date the open Dev Container specification separately.                                                                                                                       |
-| 2022-08-29                | [Devbox introduction](https://www.jetify.com/blog/devbox). Explain how its package list creates an isolated shell through Nix.                                                                                                                                                       |
-| 2023-05-16                | [DevPod launch](https://www.globenewswire.com/news-release/2023/05/16/2670245/0/en/Loft-Labs-Launches-New-Open-Source-Project-DevPod-For-Dev-Environments-As-Code-On-Any-Infrastructure.html/). [DevPod](https://devpod.sh/) uses devcontainer.json across infrastructure providers. |
-| 2026-12-16                | [mise-pkg v0.0.1](https://github.com/jdx/mise-pkg/releases/tag/v0.0.1) reserved the name. [v0.0.2](https://github.com/jdx/mise-pkg/releases/tag/v0.0.2) introduced functional Rust libraries including Nix binary cache installation. Verify mise CLI integration independently.     |
-
-Trace three overlapping paths. Research Vagrant to Docker and Compose for machine isolation, Codenvy and Che through Devfile, Gitpod, Codespaces, Coder and DevPod for workspace provisioning, and Nix, Devbox, mise and [mise-pkg](https://github.com/jdx/mise-pkg) for package delivery. Consult the Dev Container and Devfile specification histories, Eclipse release records and original project release notes. Compare onboarding a contributor who needs one compiler, a database and an editor. Identify which layers each tool supplies.
-
-## Infrastructure as Code
-
-Use the [selection table](topics/iac/README.md) and [history](topics/iac/history.md). Compare [Adam Ruka’s host and cloud generations](https://www.endoflineblog.com/history-and-future-of-infrastructure-as-code) with [Nordhero’s cloud and serverless waves](https://www.nordhero.com/posts/10-years-iac/).
-
-- Fill the host configuration gap after CFEngine with Puppet, Chef, Ansible and Salt. Find launch announcements, early distribution archives and release tags.
-- Trace CloudFormation and Terraform into Pulumi, AWS CDK and CDKTF. Recover previews and first stable dates separately. Explain synthesis versus deployment using a web service with a load balancer.
-- Preserve the [CDKTF sunset](https://github.com/hashicorp/terraform-cdk#sunset-notice) on 2025-12-10 and [CDK Terrain 0.22.0](https://github.com/open-constructs/cdk-terrain/releases/tag/v0.22.0) on 2026-02-18. Show the community fork, package rename and compatibility. Separately trace Terraform to OpenTofu using its launch and stable release posts.
-- Consider serverless frameworks, Crossplane and intent-driven tools as parallel approaches. Require evidence before claiming another generation.
+For GitHub projects inspect the release notes, then the changelog at the tag. Check older hosting locations for migrated projects. Cite stable version URLs. Record only material changes after the initial release.
 
 ## Finish
 
-Use the existing knowledge repositories as style references. Keep Markdown prose unwrapped. Use one formatter per file. The installed Vite+ command `vp fmt --check .` (Oxfmt) reported a missing workspace package in this Markdown-only checkout. Use `biome format .` here. Use Oxlint via `vp lint` if JavaScript or TypeScript is added. No package install is needed for these Markdown drafts.
+Use the existing knowledge repositories as style references. Keep Markdown prose unwrapped. Use one formatter per file. The installed Vite+ command `vp fmt --check .` (Oxfmt) reported a missing workspace package in this Markdown-only checkout. Use `biome format .` here. Use Oxlint via `vp lint` if JavaScript or TypeScript is added. No package install is needed for these Markdown pages.
 
 Check all relative links, inspect Mermaid rendering, verify each external source supports its specific event, and flag unresolved dates. Ensure each generation explains a tradeoff and each named core tool has a dated milestone or an explicit research gap. Keep operational workflow examples in knowledge-cicd.
+
+## Remaining gaps
+
+Close a gap by adding an official, dated source to the topic page.
+
+- **IaC:** Google Cloud Deployment Manager launch and retirement; Infrastructure from Code products and agent-driven tools (no official, dated milestones verified yet); the exact Azure Resource Manager launch date in 2014; Puppet releases before “Beta Two” (2005-11-23).
+- **CI/CD:** official first-release dates for CruiseControl, Travis CI and CircleCI (only years are verified); Hudson’s first release (official sources give 2004 only); Spinnaker, Concourse, Drone, Buildkite, Bitbucket Pipelines and AWS CodePipeline.
+- **DEaC:** Codenvy’s founding and product launch; the CodeReady Workspaces 2.0 date; first-support dates for odo, IBM Wazi Developer and Firebase Studio’s `dev.nix`; Docker Compose’s first release before 0.3.0; DevPod’s maintenance status, as Loft Labs has not announced an end; Daytona and Microsoft Dev Box; when mise adopts mise-pkg.
+- **Access:** HashiCorp’s blog rate-limits automated reads (use the Wayback Machine), and CodeSandbox’s blog refuses them; their dates were confirmed through archived or syndicated official copies.
+
+## Background essays
+
+The handover’s four essays were read for discovery only and are not cited. Findings worth keeping:
+
+- Adam Ruka (2023) proposes four IaC generations ending in “Infrastructure from Code”; this history keeps three plus parallel lineages until dated adoption evidence supports a fourth. His and Nordhero’s classifications of Ansible conflict (declarative versus imperative).
+- Nordhero (2021) dates Terraform to June 2014; the 0.1.0 tag and HashiCorp’s announcement are dated 2014-07-28.
+- Jonas Hecht (2021) dates GitLab’s `include` to 11.7 in early 2019; GitLab’s documentation records 10.5 Premium (February 2018) and the free tier in 11.4. CircleCI orbs (November 2018) predate his third wave.
+- Saeed Zarinfam’s DEaC article refused automated access; his talk material groups Dev Containers, Devfile, Nix and Terraform as “DEaC standards”, which the history treats as layers.
