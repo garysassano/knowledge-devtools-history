@@ -4,24 +4,31 @@
 
 Write three histories that let a reader answer **when did a tool ship, what changed in the way people worked, and why did the next approach emerge?** Start with Jenkins and GoCD for CI/CD, Eclipse Che for the cloud workspace story, and host configuration for IaC. Cover earlier roots where they explain the transition.
 
-The public repository already exists. The [IaC draft](topics/iac/draft.md) is a worked example with source links, pending review. Implement the remaining work in this checkout. No new repository or publishing service is needed.
+The public repository already exists. The IaC examples are drafts pending review. Implement the remaining work in this checkout. No new repository or publishing service is needed.
 
 ## Deliverables
 
-1. Review the IaC draft, move it to `topics/iac/README.md`, and update links here and in the root README.
-2. Write `topics/cicd/README.md` and `topics/deac/README.md` using the same structure.
-3. Turn the root README into a three-row index with category, first covered milestone, main changes and links. Add a short cross-category comparison of what moved into version control, what became reusable and what still runs outside the repository.
-4. Write a short `AGENTS.md` covering source standards, editing and validation. Keep this plan as a record of research leads and mark completed tasks.
-5. Keep each topic on one page initially. Split into `timeline.md`, `generations.md` or `tools/<slug>.md` only when navigation gets difficult. Keep one canonical entry for each date. No database or generated site is needed.
+1. Give each category (`iac`, `deac`, `cicd`) two entry points. The topic README is the tool selection table. The companion `history.md` tells the story. Link both directly from the root index and link each page to its companion.
+2. Review the [IaC selection draft](topics/iac/README.md) and [IaC story draft](topics/iac/history.md), then apply that pattern to CI/CD and DEaC.
+3. Write a short `AGENTS.md` covering source standards, editing and validation. Keep this plan as a record of research leads and mark completed tasks.
 
-## Topic template
+## Tool selection · topics/{category}/README.md
 
-- Open with a concrete before-and-after example. Use the same task across generations.
-- **Generations** table with approach, representative tools, unit of configuration, problem solved and remaining limitation. Follow with a short explanation of each transition.
-- **Release timeline** in chronological order with linked date, tool, version, event type and significance. Include the earliest evidenced public release of every core tool and later milestones that changed its approach. Keep an explicit list of unresolved dates.
-- **Genealogy** in GitHub Mermaid. Label edges precisely, such as fork, rename, implements specification, builds on or generates configuration for. Cite the relationships in adjacent prose.
-- **Worked comparison** showing what a developer actually wrote, where it lived and what executed it. Use concise historical examples tied to versions. Mark illustrative pseudocode.
-- **Sources and open questions** for competing interpretations and missing evidence. Put the primary link beside each factual claim.
+Lead with one compact table in ascending release order. Use one row per tool and five columns. Link the date to its source.
+
+| Date                                                                              | Tool        | Milestone                    | Generation     | Choose when                           |
+| --------------------------------------------------------------------------------- | ----------- | ---------------------------- | -------------- | ------------------------------------- |
+| [2026-02-18](https://github.com/open-constructs/cdk-terrain/releases/tag/v0.22.0) | CDK Terrain | First CDKTN release (0.22.0) | G3 · Libraries | Continuing an existing CDKTF codebase |
+
+Prefer the earliest verified public release. Label a preview, announcement or GA precisely when it is the only evidence available. Keep unknown dates at the bottom. Show a transition such as G1 → G2 for tools that span generations. Use descriptive generation names so the table stands alone. Mark discontinued tools as historical and point to a successor where supported. Verify maintenance status and capabilities before recommending a tool for new projects.
+
+## Story · topics/{category}/history.md
+
+Organize the narrative around turning points. Follow one practical task through successive approaches. Explain what became easier, what remained difficult and why teams tried something else. Weave in the people and companies whose decisions changed the tools. Cover founding, acquisitions, licensing, stewardship and forks where they explain the outcome. Cite contemporary evidence for motives and distinguish interpretation from documented events.
+
+For example, trace HashiCorp's decision to end CDKTF maintenance and the community's continuation as CDK Terrain. The selection table needs just two rows, both G3. The story explains why a change of steward mattered even though the programming model survived.
+
+Keep secondary dates, diagrams, worked examples and competing interpretations here. For a company spanning multiple categories, give its full backstory one home and link to it from the other histories. The research tables below mix event types as working notes. Sort their evidence into the two pages during implementation.
 
 Generations are editorial interpretations, can overlap and need no universal numbering. A tool can span generations. Avoid implying that later tools displaced earlier tools or that one inspired another based on dates alone.
 
@@ -68,7 +75,7 @@ Trace three overlapping paths. Research Vagrant to Docker and Compose for machin
 
 ## Infrastructure as Code
 
-Use the [draft timeline and its primary links](topics/iac/draft.md). Compare [Adam Ruka’s host and cloud generations](https://www.endoflineblog.com/history-and-future-of-infrastructure-as-code) with [Nordhero’s cloud and serverless waves](https://www.nordhero.com/posts/10-years-iac/).
+Use the [selection table](topics/iac/README.md) and [history](topics/iac/history.md). Compare [Adam Ruka’s host and cloud generations](https://www.endoflineblog.com/history-and-future-of-infrastructure-as-code) with [Nordhero’s cloud and serverless waves](https://www.nordhero.com/posts/10-years-iac/).
 
 - Fill the host configuration gap after CFEngine with Puppet, Chef, Ansible and Salt. Find launch announcements, early distribution archives and release tags.
 - Trace CloudFormation and Terraform into Pulumi, AWS CDK and CDKTF. Recover previews and first stable dates separately. Explain synthesis versus deployment using a web service with a load balancer.
