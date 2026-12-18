@@ -12,6 +12,10 @@ Trace Che through CodeReady Workspaces and OpenShift Dev Spaces. Separate compan
 
 Reconstruct the timeline from [schema releases](https://github.com/devfile/api/releases), Che releases and downstream migrations. Show one workspace before and after the change. Explain which components, commands and editor settings moved, what converted automatically and where compatibility ended. Use the [adoption matrix](adoption.md) to compare implementations.
 
+## Devfile beyond Eclipse Che
+
+Compare [JetBrains Space](https://blog.jetbrains.com/space/2022/05/04/space-dev-environments-support-for-rider-devfile-configuration-and-more/) and [Amazon CodeCatalyst](https://docs.aws.amazon.com/codecatalyst/latest/userguide/devenvironment-devfile.html). Could a team reuse the same file across both services? Check file discovery, supported components and commands. Distinguish Space’s Devfile support from IntelliJ IDEA’s Dev Container integration.
+
 ## Gitpod Classic, Flex and Ona
 
 [Gitpod Flex launched in October 2024](https://ona.com/stories/naming-is-hard) with a Dev Container approach. [Gitpod became Ona on September 2, 2025](https://ona.com/stories/gitpod-is-now-ona). The [Classic migration guide](https://ona.com/stories/migrating-from-classic-to-ona) splits the old configuration between environment definition and automation. Show a small migration and identify which pieces a developer could carry to another platform.
