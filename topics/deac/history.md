@@ -16,6 +16,12 @@ Reconstruct the timeline from [schema releases](https://github.com/devfile/api/r
 
 Compare [JetBrains Space](https://blog.jetbrains.com/space/2022/05/04/space-dev-environments-support-for-rider-devfile-configuration-and-more/) and [Amazon CodeCatalyst](https://docs.aws.amazon.com/codecatalyst/latest/userguide/devenvironment-devfile.html). Could a team reuse the same file across both services? Check file discovery, supported components and commands. Distinguish Space’s Devfile support from IntelliJ IDEA’s Dev Container integration.
 
+## From Microsoft VS Code to GitHub Codespaces and an open specification
+
+Microsoft [previewed Remote Containers in VS Code in May 2019](https://code.visualstudio.com/blogs/2019/05/02/remote-development). A repository could describe the container a contributor would work in. [GitHub Codespaces entered limited public beta in May 2020](https://github.blog/changelog/2020-05-06-github-codespaces-now-available-in-limited-public-beta/), moving the work of provisioning that environment to GitHub. By August 2021, [GitHub engineering had moved its own development workflow to Codespaces](https://github.blog/engineering/infrastructure/githubs-engineering-team-moved-codespaces/).
+
+The hosted service preceded the open specification. In May 2022, [Microsoft and GitHub released an open-source CLI as part of the Development Containers Specification](https://code.visualstudio.com/blogs/2022/05/18/dev-container-cli). Other tools could now use the same implementation to build and start a workspace from devcontainer.json. The [adoption matrix](adoption.md) tracks which parts of that workflow moved across platforms.
+
 ## Gitpod Classic, Flex and Ona
 
 [Gitpod Flex launched in October 2024](https://ona.com/stories/naming-is-hard) with a Dev Container approach. [Gitpod became Ona on September 2, 2025](https://ona.com/stories/gitpod-is-now-ona). The [Classic migration guide](https://ona.com/stories/migrating-from-classic-to-ona) splits the old configuration between environment definition and automation. Show a small migration and identify which pieces a developer could carry to another platform.

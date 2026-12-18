@@ -2,6 +2,8 @@
 
 [Compare tools](README.md) · [History](history.md)
 
+[GitHub Codespaces](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/introduction-to-dev-containers) is the starting point for the hosted Dev Containers story. See [how Microsoft and GitHub developed the format](history.md#from-microsoft-vs-code-to-github-codespaces-and-an-open-specification) before comparing other implementations.
+
 Draft evidence by product generation. A dated example establishes use by that point. The first supported release can be earlier.
 
 | Platform                         | Format            | Evidence                                                                                                                                         | Scope                                                         |
