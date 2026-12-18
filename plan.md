@@ -8,9 +8,9 @@ The public repository already exists. The IaC examples are drafts pending review
 
 ## Deliverables
 
-1. Give each category (`iac`, `deac`, `cicd`) two entry points. The topic README is the tool selection table. The companion `history.md` tells the story. Link both directly from the root index and link each page to its companion.
-2. Review the [IaC selection draft](topics/iac/README.md) and [IaC story draft](topics/iac/history.md), then apply that pattern to CI/CD and DEaC.
-3. Write a short `AGENTS.md` covering source standards, editing and validation. Keep this plan as a record of research leads and mark completed tasks.
+1. The root index, topic tables, histories and AGENTS.md are scaffolded. Expand the existing drafts in place.
+2. Complete the [DEaC platform matrix](topics/deac/adoption.md) alongside the [company and standards history](topics/deac/history.md). Trace Devfile v1 to v2 and Gitpod Classic through Flex and Ona. Verify each adoption milestone independently of company events.
+3. Resolve the research gaps below and replace prompts with sourced prose. Mark finished work here.
 
 ## Tool selection · topics/{category}/README.md
 
