@@ -68,4 +68,4 @@ Tools without a row above link to their project here. A tool in both columns doe
 - A YAML linter does not replace a workflow linter. Biome’s YAML rules cover keys and empty values; unknown triggers, missing jobs and script injection need arbitre, actionlint or zizmor.
 - Speed figures on tool websites are vendor benchmarks. Measure on your own repository.
 - jactionlint 2.x still works but [gets no further changes](https://github.com/jdx/arbitre/releases/tag/v3.0.0). Installing or upgrading it does not install arbitre; follow the [migration guide](https://arbitre.jdx.dev/v3-migration).
-- Type checkers such as `tsc`, mypy and ty are out of scope. They overlap with linters where a rule needs type information.
+- Type checkers such as `tsc`, mypy and ty are not covered yet. They overlap with linters where a rule needs type information.
