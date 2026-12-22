@@ -28,7 +28,7 @@ These patterns are this history’s interpretation; the linked pages hold the so
 
 - [knowledge-cicd](https://github.com/garysassano/knowledge-cicd) covers how to build and cache in CI, with measurements and examples.
 - [knowledge-aws](https://github.com/garysassano/knowledge-aws) compares AWS designs, such as cross-account events and monitoring.
-- [news-archive](https://github.com/garysassano/news-archive) collects the announcements that these pages draw on.
+- [news-archive](https://github.com/garysassano/news-archive) collects vendor announcements and release notes as they appear.
 
 ## Status
 
