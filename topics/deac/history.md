@@ -14,7 +14,7 @@ The lineages are editorial and overlap. A modern setup often uses one tool from 
 | ---------- | --------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | Machines   | A virtual machine or container image and services   | Vagrant, Docker, Docker Compose                                                        | Editors and per-user setup stayed outside; heavy on laptops           |
 | Workspaces | A container plus editor configuration and lifecycle | Eclipse Che and Devfile, VS Code Dev Containers, Codespaces, Gitpod/Ona, Coder, DevPod | Each host added its own extensions to the format; hosts came and went |
-| Packages   | The exact tools and libraries in a shell            | Nix, Devbox, devenv, mise, mise-pkg                                                    | Nix’s learning curve; services and editors need other tools           |
+| Packages   | The exact tools and libraries in a shell            | Nix, Devbox, devenv, mise, jdix                                                        | Nix’s learning curve; services and editors need other tools           |
 
 | Layer the contributor needs | Vagrant      | Docker + Compose  | Dev Container                  | Devfile                     | Nix / Devbox / devenv     | mise         |
 | --------------------------- | ------------ | ----------------- | ------------------------------ | --------------------------- | ------------------------- | ------------ |
@@ -42,7 +42,9 @@ flowchart LR
   Ona -->|"acquired by, 2026"| OpenAI
   Nix -->|"engine for"| Devbox
   Nix -->|"engine for"| devenv
-  Nix -->|"binary caches used by"| misepkg[mise-pkg]
+  Nix -->|"reimplemented in Rust by"| jdix
+  misepkg[mise-pkg] -->|"renamed 2026"| jdix
+  jdix -->|"engine for experimental nix: backend"| mise
   rtx -->|"renamed 2024"| mise
 ```
 
@@ -64,21 +66,21 @@ Red Hat [announced it would acquire Codenvy on 2017-05-25](https://www.redhat.co
 
 Three things changed hands separately. Ownership moved from Codenvy to Red Hat and, through Red Hat, to IBM. Governance of Che stayed with the Eclipse Foundation. The devfile specification moved again: Devfile was [accepted into the CNCF sandbox on 2022-01-11](https://www.cncf.io/projects/devfile/), and its site lists Amazon Web Services, IBM, JetBrains and Red Hat as contributors.
 
-The architecture changed too. After a preview in Che 7.28, [Eclipse Che 7.42](https://github.com/eclipse-che/che/releases/tag/7.42.0) (2022-01-27) replaced the Java che-server with the [DevWorkspace Operator, a Kubernetes controller](https://newsroom.eclipse.org/node/38922), and supported Devfile v2. Red Hat followed: on 2022-06-14 [CodeReady Workspaces became Red Hat OpenShift Dev Spaces 3.0](https://developers.redhat.com/articles/2022/04/01/codeready-workspaces-scales-now-red-hat-openshift-dev-spaces), built on the same operator, with code samples [migrated to Devfile v2](https://docs.redhat.com/en/documentation/red_hat_openshift_dev_spaces/3.0/html/release_notes_and_known_issues/new-features).
+The architecture changed too. After a preview in Che 7.28, [Eclipse Che 7.42](https://github.com/eclipse-che/che/releases/tag/7.42.0) (2022-01-27) replaced the Java che-server with the [DevWorkspace Operator, a Kubernetes controller](https://newsroom.eclipse.org/eclipse-newsletter/2022/may/eclipse-che-gets-new-dev-environments-engine), and supported Devfile v2. Red Hat followed: on 2022-06-14 [CodeReady Workspaces became Red Hat OpenShift Dev Spaces 3.0](https://developers.redhat.com/articles/2022/04/01/codeready-workspaces-scales-now-red-hat-openshift-dev-spaces), built on the same operator, with code samples [migrated to Devfile v2](https://docs.redhat.com/en/documentation/red_hat_openshift_dev_spaces/3.0/html/release_notes_and_known_issues/new-features).
 
 ## Devfile v1 to v2
 
-| Date       | Event                                                                                                                                                                     |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2019-09-17 | [Che 7](https://developers.redhat.com/blog/2019/09/17/eclipse-che-kubernetes-native-ide-version-7-now-available) introduces the devfile (`apiVersion: 1.0.0`)             |
-| 2021-01-18 | [Devfile 2.0.0](https://github.com/devfile/api/releases/tag/v2.0.0) released by the independent devfile/api project                                                       |
-| 2022-01-11 | [Devfile accepted into the CNCF sandbox](https://www.cncf.io/projects/devfile/)                                                                                           |
-| 2022-01-27 | [Che 7.42](https://newsroom.eclipse.org/node/38922) makes the DevWorkspace engine and Devfile v2 available; “Version 1 Devfiles continue to be supported”                 |
-| 2022-06-14 | [OpenShift Dev Spaces 3.0](https://docs.redhat.com/en/documentation/red_hat_openshift_dev_spaces/3.0/html/release_notes_and_known_issues/new-features) samples move to v2 |
-| 2022-10-17 | [Devfile 2.2.0](https://github.com/devfile/api/releases/tag/v2.2.0)                                                                                                       |
-| 2024-04-26 | [Che 7.85.0](https://github.com/eclipse-che/che/releases/tag/7.85.0): “devfile v1 is deprecated and is not supported anymore”                                             |
-| 2024       | [Dev Spaces 3.14](https://docs.redhat.com/en/documentation/red_hat_openshift_dev_spaces/3.14/html/release_notes_and_known_issues/removed-functionalities) ends v1 support |
-| 2024-06-03 | [Devfile 2.3.0](https://github.com/devfile/api/releases/tag/v2.3.0)                                                                                                       |
+| Date       | Event                                                                                                                                                                                                                   |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2019-09-17 | [Che 7](https://developers.redhat.com/blog/2019/09/17/eclipse-che-kubernetes-native-ide-version-7-now-available) introduces the devfile (`apiVersion: 1.0.0`)                                                           |
+| 2021-01-18 | [Devfile 2.0.0](https://github.com/devfile/api/releases/tag/v2.0.0) released by the independent devfile/api project                                                                                                     |
+| 2022-01-11 | [Devfile accepted into the CNCF sandbox](https://www.cncf.io/projects/devfile/)                                                                                                                                         |
+| 2022-01-27 | [Che 7.42](https://newsroom.eclipse.org/eclipse-newsletter/2022/may/eclipse-che-gets-new-dev-environments-engine) makes the DevWorkspace engine and Devfile v2 available; “Version 1 Devfiles continue to be supported” |
+| 2022-06-14 | [OpenShift Dev Spaces 3.0](https://docs.redhat.com/en/documentation/red_hat_openshift_dev_spaces/3.0/html/release_notes_and_known_issues/new-features) samples move to v2                                               |
+| 2022-10-17 | [Devfile 2.2.0](https://github.com/devfile/api/releases/tag/v2.2.0)                                                                                                                                                     |
+| 2024-04-26 | [Che 7.85.0](https://github.com/eclipse-che/che/releases/tag/7.85.0): “devfile v1 is deprecated and is not supported anymore”                                                                                           |
+| 2024       | [Dev Spaces 3.14](https://docs.redhat.com/en/documentation/red_hat_openshift_dev_spaces/3.14/html/release_notes_and_known_issues/removed-functionalities) ends v1 support                                               |
+| 2024-06-03 | [Devfile 2.3.0](https://github.com/devfile/api/releases/tag/v2.3.0)                                                                                                                                                     |
 
 The [migration guide](https://devfile.io/docs/2.2.1/migrating-to-devfile-v2) lists the changes. `apiVersion` became `schemaVersion`. Components became a polymorphic type (`container`, `kubernetes`, `openshift`, `volume`, later `image`), the `dockerimage` type was renamed `container`, and `alias` became `name`. Commands gained groups (build, run, test, debug), `apply` and composite commands, and `workdir` became `workingDir`. Parents allowed one devfile to extend another, and events bound commands to lifecycle phases. Che’s editor and plug-ins left the devfile: since Che 7.42 they live in separate files such as `.che/che-editor.yaml`.
 
@@ -154,21 +156,21 @@ Could a team reuse one file across them? Not unchanged. CodeCatalyst reads 2.0.0
 
 Microsoft [previewed Remote Development for VS Code on 2019-05-02](https://code.visualstudio.com/blogs/2019/05/02/remote-development), initially in Insiders builds. The Remote - Containers extension opened a folder inside a container described by `.devcontainer/devcontainer.json`, including which editor extensions to install there. Four days later Microsoft [announced a private preview of cloud-hosted development environments](https://devblogs.microsoft.com/visualstudio/intelligent-productivity-and-collaboration-from-anywhere/), which became Visual Studio Codespaces.
 
-[GitHub Codespaces entered limited public beta on 2020-05-06](https://github.blog/changelog/2020-05-06-github-codespaces-now-available-in-limited-public-beta/), moving provisioning to GitHub. Microsoft then [consolidated Visual Studio Codespaces into GitHub Codespaces](https://devblogs.microsoft.com/visualstudio/visual-studio-codespaces-is-consolidating-into-github-codespaces/), announced on 2020-09-04, retiring the Azure offering in February 2021. Codespaces became [generally available for Team and Enterprise on 2021-08-11](https://github.blog/changelog/2021-08-11-codespaces-is-generally-available-for-team-and-enterprise/). The same day, [GitHub described moving its own engineering to Codespaces](https://github.blog/engineering/infrastructure/githubs-engineering-team-moved-codespaces/): bootstrapping a codespace for the 13 GB github/github repository initially took upwards of 45 minutes, and the team brought it to about five. Free usage for personal accounts [rolled out on 2022-11-09](https://github.blog/changelog/2022-11-09-codespaces-for-free-and-pro-accounts/).
+[GitHub Codespaces entered limited public beta on 2020-05-06](https://blog.github.com/changelog/2020-05-06-github-codespaces-now-available-in-limited-public-beta/), moving provisioning to GitHub. Microsoft then [consolidated Visual Studio Codespaces into GitHub Codespaces](https://devblogs.microsoft.com/visualstudio/visual-studio-codespaces-is-consolidating-into-github-codespaces/), announced on 2020-09-04, retiring the Azure offering in February 2021. Codespaces became [generally available for Team and Enterprise on 2021-08-11](https://blog.github.com/changelog/2021-08-11-codespaces-is-generally-available-for-team-and-enterprise/). The same day, [GitHub described moving its own engineering to Codespaces](https://blog.github.com/engineering/infrastructure/githubs-engineering-team-moved-codespaces/): bootstrapping a codespace for the 13 GB github/github repository initially took upwards of 45 minutes, and the team brought it to about five. Free usage for personal accounts [rolled out on 2022-11-09](https://blog.github.com/changelog/2022-11-09-codespaces-for-free-and-pro-accounts/).
 
 The hosted service preceded the open specification. The containers.dev site [went up on 2022-04-08](https://github.com/devcontainers/devcontainers.github.io/commit/babc3483f0a89b6125ef9681fc4db8fc2f7267ac), and on 2022-05-18 [Microsoft and GitHub released an open-source CLI as part of the new Development Containers Specification](https://code.visualstudio.com/blogs/2022/05/18/dev-container-cli), a reference implementation other tools could embed. In September 2022 the extension’s name changed from Remote - Containers to Dev Containers ([site rename](https://github.com/devcontainers/devcontainers.github.io/commit/af0014aca6d88478d4db27d41f8e4d0e651c526d)). Products then implemented the format with their own extensions: Codespaces, for example, [ignores bind mounts except the Docker socket and reads `customizations.codespaces`](https://containers.dev/supporting#github-codespaces).
 
 ```jsonc
 // .devcontainer/devcontainer.json for the contributor’s web service
 {
-	"name": "web-service",
-	"dockerComposeFile": "compose.yaml",
-	"service": "app",
-	"workspaceFolder": "/workspace",
-	"features": { "ghcr.io/devcontainers/features/go:1": {} },
-	"forwardPorts": [8080],
-	"postCreateCommand": "go mod download",
-	"customizations": { "vscode": { "extensions": ["golang.go"] } }
+  "name": "web-service",
+  "dockerComposeFile": "compose.yaml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "features": { "ghcr.io/devcontainers/features/go:1": {} },
+  "forwardPorts": [8080],
+  "postCreateCommand": "go mod download",
+  "customizations": { "vscode": { "extensions": ["golang.go"] } }
 }
 ```
 
@@ -211,7 +213,7 @@ tasks:
       - postDevcontainerStart
 ```
 
-The Dev Container half could move to Codespaces, DevPod or Coder. The automations half, along with prebuild behaviour, stayed Ona-specific, as the [automations documentation](https://ona.com/docs/ona/configuration/automations/overview) shows.
+The Dev Container half could move to Codespaces, DevPod or Coder. The automations half, along with prebuild behaviour, stayed Ona-specific, as the [automations documentation](https://ona.com/docs/ona/configuration/tasks-and-services/overview) shows.
 
 [OpenAI announced on 2026-06-11 that it would acquire Ona](https://openai.com/index/openai-to-acquire-ona/) for its Codex ecosystem, and [Ona confirmed the close on 2026-08-10](https://ona.com/stories/ona-joins-openai). On 2026-10-13 Ona [announced that Ona Cloud would shut down on 2026-10-31](https://ona.com/stories/ona-core-shutdown), with new signups closed and users directed to Codex Cloud. The hosted service ended; the repositories’ `devcontainer.json` files did not depend on it.
 
@@ -221,11 +223,15 @@ The Dev Container half could move to Codespaces, DevPod or Coder. The automation
 
 **DevPod.** Loft Labs [launched DevPod on 2023-05-16](https://www.vcluster.com/blog/introducing-devpod-codespaces-but-open-source) as an open-source client that runs a `devcontainer.json` on a local Docker host, a remote machine or a cloud through pluggable providers. Its last stable release was [v0.6.15 on 2025-03-10](https://github.com/loft-sh/devpod/releases/tag/v0.6.15), followed by prereleases until 2025-06-23. The repository is not archived, but new releases have stalled.
 
-**CodeSandbox.** CodeSandbox [added Dev Container support in October 2023](https://codesandbox.io/blog/introducing-dev-container-support-in-codesandbox), and [Together AI acquired the company on 2024-12-12](https://together.ai/blog/codesandbox-acquisition-together-code-interpreter).
+**Daytona.** Daytona’s [0.1.0 alpha on 2024-03-06](https://github.com/daytonaio/daytona/releases/tag/v0.1.0) was an open-source environment manager that [read Dev Containers first](https://github.com/daytonaio/daytona/tree/v0.1.0#readme) and planned to add Devfile and Nix. The repository now states that [core development moved to a private codebase in June 2026](https://github.com/daytonaio/daytona#readme); it stays public but receives no more fixes.
 
-## Packages: Nix, Devbox, devenv, mise and mise-pkg
+**Microsoft Dev Box.** Microsoft made [Dev Box generally available on 2023-07-10](https://azure.microsoft.com/en-us/blog/dev-optimized-cloud-based-workstations-microsoft-dev-box-is-now-generally-available/). It hosted whole Windows workstations rather than containers, for work that a Linux container cannot hold. Microsoft [retires it on 2028-09-18](https://learn.microsoft.com/en-us/azure/dev-box/dev-box-retirement-guide) and recommends Windows 365.
 
-Eelco Dolstra, Merijn de Jonge and Eelco Visser presented [Nix at LISA 2004](https://www.usenix.org/legacy/publications/library/proceedings/lisa04/tech/full_papers/dolstra/dolstra_html/index.html), and [Nix 0.6 is dated 2004-11-14](https://nix.dev/manual/nix/2.24/release-notes/rl-0.6). Nix builds each package in isolation into a store path derived from all its inputs, so two projects can use different versions of the same library side by side and a shell can be reproduced exactly. [Nix 2.4 (2021-11-01)](https://nix.dev/manual/nix/2.24/release-notes/rl-2.4) introduced flakes, still marked experimental, to pin a project’s inputs in a lock file. Hosted platforms adopted Nix as their environment format: Replit [moved to Nix on 2021-05-24](https://blog.replit.com/nix) to offer over 30,000 OS packages.
+**CodeSandbox.** CodeSandbox [added Dev Container support in October 2023](https://codesandbox.io/blog/introducing-dev-container-support-in-codesandbox), and [Together AI acquired the company on 2024-12-12](https://www.together.ai/blog/codesandbox-acquisition-together-code-interpreter).
+
+## Packages: Nix, Devbox, devenv, mise and jdix
+
+Eelco Dolstra, Merijn de Jonge and Eelco Visser presented [Nix at LISA 2004](https://www.usenix.org/legacy/publications/library/proceedings/lisa04/tech/full_papers/dolstra/dolstra_html/index.html), and [Nix 0.6 is dated 2004-11-14](https://nix.dev/manual/nix/2.24/release-notes/rl-0.6). Nix builds each package in isolation into a store path derived from all its inputs, so two projects can use different versions of the same library side by side and a shell can be reproduced exactly. [Nix 2.4 (2021-11-01)](https://nix.dev/manual/nix/2.24/release-notes/rl-2.4) introduced flakes, still marked experimental, to pin a project’s inputs in a lock file. Hosted platforms adopted Nix as their environment format: Replit [moved to Nix on 2021-05-24](https://replit.com/blog/nix) to offer over 30,000 OS packages, and Google’s Firebase Studio reads a `.idx/dev.nix` file, ahead of its [announced shutdown on 2027-03-22](https://firebase.google.com/docs/studio/migrating-project).
 
 Nix’s language kept many teams away, so newer tools wrapped it:
 
@@ -237,8 +243,8 @@ mise came from the asdf tradition rather than Nix. The developer jdx published r
 ```jsonc
 // devbox.json: Nixpkgs packages, including the database
 {
-	"packages": ["go@1.23", "postgresql@16"],
-	"shell": { "init_hook": ["go mod download"] }
+  "packages": ["go@1.23", "postgresql@16"],
+  "shell": { "init_hook": ["go mod download"] }
 }
 ```
 
@@ -248,4 +254,32 @@ mise came from the asdf tradition rather than Nix. The developer jdx published r
 go = "1.23"
 ```
 
-The two lines meet in [mise-pkg](https://github.com/jdx/mise-pkg). Its [v0.0.1 on 2026-12-16](https://github.com/jdx/mise-pkg/releases/tag/v0.0.1) only reserved the crate name; [v0.0.2 the same day](https://github.com/jdx/mise-pkg/releases/tag/v0.0.2) shipped Rust libraries that verify a pinned Nix binary-cache closure and install it into a private prefix without a system Nix, plus Homebrew and Conda group planning. The release notes state that these features reach mise only when mise adopts the crates.
+### jdix: Nix without installing Nix
+
+Devbox and devenv made Nix easier to write, but both still run Nix, and a normal Nix installation needs root access, a `/nix` directory and usually a daemon. That is a lot to ask of a tool that only wants to install one more backend’s packages. jdx’s answer was a separate implementation, and it changed scope quickly.
+
+| Date       | Event                                                                                                                                                                                                                                                                                                          |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-16 | [mise-pkg 0.0.2](https://github.com/jdx/jdix/releases/tag/v0.0.2), the first functional release after a [name placeholder](https://github.com/jdx/jdix/releases/tag/v0.0.1): Rust libraries that verify a pinned Nix binary-cache closure and install it into a private prefix, plus Homebrew and Conda groups |
+| 2026-12-19 | [mise-pkg 0.0.3](https://github.com/jdx/jdix/releases/tag/v0.0.3) evaluates and builds flakes natively. By then the repository [has become jdx/jdix](https://github.com/jdx/jdix/pull/509)                                                                                                                     |
+| 2026-12-20 | [0.0.4](https://github.com/jdx/jdix/releases/tag/v0.0.4) renames the crates from `mise-pkg-*` to `jdix-*` and adds the `jdix` command, with a strict Nix 2.36 compatibility mode                                                                                                                               |
+| 2026-12-20 | [1.0.0](https://github.com/jdx/jdix/releases/tag/v1.0.0) adds configuration files, completions and remote flakes; [1.1.0](https://github.com/jdx/jdix/releases/tag/v1.1.0) adds automatic garbage collection                                                                                                   |
+| 2026-12-21 | [mise 2026.12.15](https://github.com/jdx/mise/releases/tag/v2026.12.15) ships experimental Nix support built on jdix                                                                                                                                                                                           |
+
+[jdix](https://github.com/jdx/jdix) describes itself as an MIT-licensed reimplementation of Nix in Rust: evaluator, store and builder. It keeps packages in a private store under the user’s home directory and rewrites the store paths inside them, so it needs neither root nor `/nix`. The project gives [two reasons for not wrapping Nix](https://jdix.jdx.dev/faq): users of mise should not have to install a system daemon, and an MIT-licensed Rust library is easier to embed than LGPL C++. The same page says the name combines jdx’s handle with the “-ix” of Nix and Lix. A few on-disk names and the maintainers’ internal `mise-pkg` command keep the old name.
+
+The two package lines now meet in one file:
+
+```toml
+# mise.toml: a prebuilt tool and a Nix package, no Nix installation
+[settings]
+experimental = true
+
+[tools]
+go = "1.23"
+"nix:jq" = "1.8.2"
+```
+
+A repository that already has a `flake.nix` can be entered with `mise nix dev` or `jdix dev`, without a `mise.toml`.
+
+What became easier: a contributor can use a project’s flake, or a single Nixpkgs package, without changing the machine first. What remains uncertain or hard: jdix reached 1.0 four days after its first functional release, and mise labels its integration experimental. The project tests compatibility against [106 frozen flakes](https://github.com/jdx/jdix/blob/main/crates/jdix-nix-build/tests/real-flakes/README.md), which is its own evidence rather than an independent review. Local builds on Linux need Bubblewrap and user namespaces, Windows works only through WSL2, and [NixOS configuration is out of scope](https://jdix.jdx.dev/why-jdix).
