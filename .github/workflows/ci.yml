@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+        with:
+          mise_toml: |
+            [tools]
+            arbitre = "3.1.0"
+            biome = "2.6.11"
+      - name: Biome
+        run: biome check .
+      - name: Links and table order
+        run: python3 scripts/check-docs.py
+      - name: Workflows
+        run: arbitre
+
+  actions-lock:
+    name: Actions lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
