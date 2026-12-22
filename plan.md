@@ -2,18 +2,26 @@
 
 ## Goal
 
-Write four histories that let a reader answer **when did a tool ship, what changed in the way people worked, and why did the next approach emerge?** Start with Jenkins and GoCD for CI/CD, Eclipse Che for the cloud workspace story, host configuration for IaC, and XACML for Policy as Code. Cover earlier roots where they explain the transition.
+Write histories that let a reader answer **when did a tool ship, what changed in the way people worked, and why did the next approach emerge?** Readers are humans and coding agents: they should be able to choose a tool quickly, then explore how it came about. Cover earlier roots where they explain the transition.
+
+Keep three perspectives separate: tool selection in each topic README, narrative in history.md, and the adoption of shared formats in the [DEaC adoption matrix](topics/deac/adoption.md).
 
 ## Status
 
-The first full research pass finished in December 2026. All four categories have a sourced selection table and history, and Development Environments as Code has its [platform adoption matrix](topics/deac/adoption.md).
+Six categories have a sourced selection table and history, last checked in December 2026. Development Environments as Code also has its [platform adoption matrix](topics/deac/adoption.md).
 
-| Category | Selection table                   | History                           | Done                                                                                                                                                                                                                   |
-| -------- | --------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| IaC      | [18 tools](topics/iac/README.md)  | [History](topics/iac/history.md)  | Host configuration to infrastructure libraries; HashiCorp, BSL and OpenTofu; IBM; CDKTF sunset and CDK Terrain; Puppet to OpenVox; serverless and control planes                                                       |
-| CI/CD    | [14 tools](topics/cicd/README.md) | [History](topics/cicd/history.md) | CruiseControl, Hudson and Jenkins; Cruise and GoCD; pipeline as code; reusable components including the GitLab CI/CD Catalog; Dagger; Earthly and runners as a separate layer                                          |
-| DEaC     | [21 tools](topics/deac/README.md) | [History](topics/deac/history.md) | Machines, workspaces and packages; Codenvy, Che, Red Hat and IBM; Devfile v1 to v2; Codespaces and the open specification; Gitpod to Ona and OpenAI; Nix to mise-pkg                                                   |
-| PaC      | [14 tools](topics/pac/README.md)  | [History](topics/pac/history.md)  | XACML; Sentinel and Cloud Custodian; Open Policy Agent, Rego and the move of its creators to Apple; Gatekeeper, Kyverno and ValidatingAdmissionPolicy; configuration scanners; Cedar, Verified Permissions and Dogwood |
+| Category               | Selection table                          | History                                  | Done                                                                                                                                                                                                               |
+| ---------------------- | ---------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| IaC                    | [19 tools](topics/iac/README.md)         | [History](topics/iac/history.md)         | Host configuration to infrastructure libraries; HashiCorp, BSL and OpenTofu; IBM; CDKTF sunset and CDK Terrain; Puppet to OpenVox; Deployment Manager’s retirement; serverless and control planes                  |
+| DEaC                   | [23 tools](topics/deac/README.md)        | [History](topics/deac/history.md)        | Machines, workspaces and packages; Codenvy, Che, Red Hat and IBM; Devfile v1 to v2; Codespaces and the open specification; Gitpod to Ona and OpenAI; Dev Box and Daytona; Nix to jdix (formerly mise-pkg) and mise |
+| CI/CD                  | [19 tools](topics/cicd/README.md)        | [History](topics/cicd/history.md)        | CruiseControl, Hudson and Jenkins; Cruise and GoCD; CodePipeline and Spinnaker; pipeline as code; reusable components including the GitLab CI/CD Catalog; Dagger to 1.0; Earthly and runners as a separate layer   |
+| PaC                    | [17 tools](topics/pac/README.md)         | [History](topics/pac/history.md)         | XACML and ACAL; Config rules, Sentinel and Cloud Custodian; Open Policy Agent and Rego; Kubernetes admission; configuration scanners; Zanzibar, SpiceDB and OpenFGA; Cedar, Verified Permissions and Dogwood       |
+| Linters and formatters | [25 tools](topics/linting/README.md)     | [History](topics/linting/history.md)     | lint to JSLint; ESLint absorbing JSCS and TSLint; gofmt, Prettier and Black; Ruff and Astral; Rome to Biome; Oxc, VoidZero and Cloudflare; actionlint, zizmor and jactionlint to arbitre; a table by language      |
+| Web servers            | [21 tools](topics/web-servers/README.md) | [History](topics/web-servers/history.md) | CERN and NCSA to Apache; event-driven servers; proxies and application servers; automatic HTTPS and Caddy; container routing; HTTP/2 and HTTP/3; the nginx and Varnish splits                                      |
+
+## Scope
+
+The repository covers tools that developers use to build, check, configure, deliver and run software. Content management systems, forum software and online shop platforms are out of scope, including headless services such as Contentstack: they are products to build on, not tools for building. Closed-source products get a row only when they explain a turning point or are a realistic choice for the category.
 
 ## Sources
 
@@ -42,13 +50,13 @@ Generations are editorial interpretations, can overlap and need no universal num
 
 Prefer original release notes, tagged changelogs, project announcements, historical documentation and papers. Next use maintainer retrospectives published by the project or company. Use background essays only to discover tools, never as citations.
 
-Record dates as YYYY-MM-DD when supported, otherwise use the known month or year. Distinguish project start, first public build, preview, stable release, general availability, rename, open sourcing, fork and end of maintenance. Never substitute GitHub repository creation, commit time or a retrospective publication date for a release date. If evidence conflicts, retain both claims with event labels and explain the uncertainty.
+Record dates as YYYY-MM-DD when supported, otherwise use the known month or year. Distinguish project start, first public build, preview, stable release, general availability, rename, open sourcing, fork and end of maintenance. A product announcement and a listing on a standard’s site are separate events. Never substitute GitHub repository creation, commit time or a retrospective publication date for a release date. If evidence conflicts, retain both claims with event labels and explain the uncertainty.
 
-For GitHub projects inspect the release notes, then the changelog at the tag. Check older hosting locations for migrated projects. Cite stable version URLs. Record only material changes after the initial release.
+For GitHub projects inspect the release notes, then the changelog at the tag. Check older hosting locations for migrated projects. Cite stable version URLs. Record only material changes after the initial release. When a project is renamed, keep one row under the current name, give the former name and the rename date, and keep the original first-release date.
 
 ## Finish
 
-Use the existing knowledge repositories as style references. Keep Markdown prose unwrapped. Use one formatter per file. The installed Vite+ command `vp fmt --check .` (Oxfmt) reported a missing workspace package in this Markdown-only checkout. Use `biome format .` here. Use Oxlint via `vp lint` if JavaScript or TypeScript is added. No package install is needed for these Markdown pages.
+Use the existing knowledge repositories as style references. Keep Markdown prose unwrapped. Use one formatter per file. Use `biome check .` and `scripts/check-docs.py` here; no package install is needed for these Markdown pages.
 
 Check all relative links, inspect Mermaid rendering, verify each external source supports its specific event, and flag unresolved dates. Ensure each generation explains a tradeoff and each named core tool has a dated milestone or an explicit research gap. Keep operational workflow examples in knowledge-cicd.
 
@@ -56,15 +64,17 @@ Check all relative links, inspect Mermaid rendering, verify each external source
 
 Close a gap by adding an official, dated source to the topic page.
 
-- **IaC:** Google Cloud Deployment Manager launch and retirement; Infrastructure from Code products and agent-driven tools (no official, dated milestones verified yet); the exact Azure Resource Manager launch date in 2014; Puppet releases before “Beta Two” (2005-11-23).
-- **CI/CD:** official first-release dates for CruiseControl, Travis CI and CircleCI (only years are verified); Hudson’s first release (official sources give 2004 only); Spinnaker, Concourse, Drone, Buildkite, Bitbucket Pipelines and AWS CodePipeline.
-- **DEaC:** Codenvy’s founding and product launch; the CodeReady Workspaces 2.0 date; first-support dates for odo, IBM Wazi Developer and Firebase Studio’s `dev.nix`; Docker Compose’s first release before 0.3.0; DevPod’s maintenance status, as Loft Labs has not announced an end; Daytona and Microsoft Dev Box; when mise adopts mise-pkg.
-- **Policy as Code:** AWS Config rules, Azure Policy and Google Cloud organization policies; relationship-based authorization (Zanzibar, OpenFGA, SpiceDB); Styra’s founding date and OPA’s first public announcement; whether Dogwood’s temporal policies can be analyzed like Cedar’s (reported by press, not stated in AWS documentation); Kyverno and Gatekeeper mutation milestones.
-- **Access:** HashiCorp’s blog rate-limits automated reads (use the Wayback Machine), and CodeSandbox’s blog refuses them; their dates were confirmed through archived or syndicated official copies.
+- **IaC:** Infrastructure from Code products and agent-driven tools (no official, dated milestones verified yet); the exact Azure Resource Manager launch date in 2014; Puppet releases before “Beta Two” (2005-11-23).
+- **CI/CD:** official first-release dates for CruiseControl, Travis CI, CircleCI and Buildkite (only years are verified); Hudson’s first release (official sources give 2004 only); Concourse before 0.28.0; Drone.
+- **DEaC:** Codenvy’s founding and product launch; the CodeReady Workspaces 2.0 date; first-support dates for IBM Wazi Developer and Firebase Studio’s `dev.nix`; odo’s first experimental Devfile support before 2.0.0; Docker Compose’s first release before 0.3.0; DevPod’s maintenance status, as Loft Labs has not announced an end; when mise’s Nix support leaves experimental status.
+- **Policy as Code:** Azure Policy and Google Cloud organization policies; general availability of AWS Config rules; Styra’s founding date and OPA’s first public announcement; whether Dogwood’s temporal policies can be analyzed like Cedar’s (reported by press, not stated in AWS documentation); Kyverno and Gatekeeper mutation milestones; approval of XACML 4.0 and ACAL 1.0.
+- **Linters and formatters:** whether and when OpenAI’s acquisition of Astral closed; Rome’s first release and the founding of Rome Tools; Checkstyle 1.0 (the earliest tag is 1.1); exact dates for JSLint (2002), JSHint (2011) and clang-format (June 2013); gofmt’s first release (earliest dated mention 2009-12-09); Oxfmt 1.0; first releases of tools that appear only in the table by language.
+- **Web servers:** exact dates for Tomcat 3.0 (1999), NCSA HTTPd before beta 0.3 and lighttpd before 1.0.2; first releases of Jetty and OpenResty; an official statement on HTTP/3 in lighttpd; when Caddy passed from apilayer to its present owners; Ferron 3.0, still a release candidate.
+- **Access:** HashiCorp’s blog rate-limits automated reads (use the Wayback Machine), and CodeSandbox, Red Hat and Business Wire refuse some of them; crates.io pages need the API.
 
 ## Background essays
 
-The handover’s four essays were read for discovery only and are not cited. Findings worth keeping:
+Four essays inspired the project and were read for discovery only: Adam Ruka on the history of infrastructure as code, Nordhero on ten years of cloud infrastructure as code, Saeed Zarinfam’s “From IaC to DEaC” and Jonas Hecht’s case for GitHub Actions. They are not cited. Findings worth keeping:
 
 - Adam Ruka (2023) proposes four IaC generations ending in “Infrastructure from Code”; this history keeps three plus parallel lineages until dated adoption evidence supports a fourth. His and Nordhero’s classifications of Ansible conflict (declarative versus imperative).
 - Nordhero (2021) dates Terraform to June 2014; the 0.1.0 tag and HashiCorp’s announcement are dated 2014-07-28.
