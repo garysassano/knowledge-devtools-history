@@ -36,11 +36,11 @@ def main():
             elif anchor and target in anchors and anchor not in anchors[target]:
                 problems.append(f"{name}: missing heading {link}")
         if path.name == "README.md" and path.parent != ROOT:
-            dates = DATED_ROW.findall(text)
-            for earlier, later in itertools.pairwise(dates):
-                size = min(len(earlier), len(later))
-                if earlier[:size] > later[:size]:
-                    problems.append(f"{name}: {later} is listed after {earlier}")
+            for table in re.split(r"(?m)^## ", text):
+                for earlier, later in itertools.pairwise(DATED_ROW.findall(table)):
+                    size = min(len(earlier), len(later))
+                    if earlier[:size] > later[:size]:
+                        problems.append(f"{name}: {later} is listed after {earlier}")
     print("\n".join(problems) or f"{len(pages)} pages checked, no problems")
     return bool(problems)
 
